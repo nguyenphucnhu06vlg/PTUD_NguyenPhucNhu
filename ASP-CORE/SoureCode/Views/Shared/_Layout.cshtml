@@ -1,0 +1,154 @@
+﻿
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Nhu Movie Store</title>
+
+    <script type="importmap"></script>
+
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/_31241023813_NguyenPhucNhu.styles.css" asp-append-version="true" />
+
+    <style>
+        body {
+            background-color: #f5f7fb;
+            color: #263449;
+            font-family: Arial, sans-serif;
+        }
+
+        .navbar {
+            background-color: #ffffff !important;
+            padding: 14px 0;
+        }
+
+        .navbar-brand {
+            color: #183153 !important;
+            font-size: 22px;
+            font-weight: 700;
+            letter-spacing: 0.3px;
+        }
+
+        .navbar .nav-link {
+            color: #52647a !important;
+            font-weight: 500;
+            margin: 0 8px;
+            transition: color 0.2s ease;
+        }
+
+        .navbar .nav-link:hover {
+            color: #2878d0 !important;
+        }
+
+        main {
+            min-height: 75vh;
+            padding-top: 20px;
+        }
+
+        footer {
+            background-color: #ffffff;
+            padding: 20px 0;
+            margin-top: 35px;
+            border-top: 1px solid #e5eaf1;
+        }
+
+        footer .container {
+            color: #718096;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        footer a {
+            color: #2878d0;
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <nav class="navbar navbar-expand-sm navbar-toggleable-sm border-bottom shadow-sm">
+            <div class="container-fluid px-4">
+
+                <a class="navbar-brand"
+                   asp-area=""
+                   asp-controller="Home"
+                   asp-action="Index">
+                    Nhu Movie Store
+                </a>
+
+                <button class="navbar-toggler"
+                        type="button"
+                        data-bs-toggle="collapse"
+                        data-bs-target=".navbar-collapse"
+                        aria-controls="navbarSupportedContent"
+                        aria-expanded="false"
+                        aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
+
+                    <ul class="navbar-nav flex-grow-1">
+                        <li class="nav-item">
+                            <a class="nav-link"
+                               asp-area=""
+                               asp-controller="Home"
+                               asp-action="Index">
+                                Trang chủ
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link"
+                               asp-area=""
+                               asp-controller="Movies"
+                               asp-action="Index">
+                                Danh sách phim
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link"
+                               asp-area=""
+                               asp-controller="Home"
+                               asp-action="Privacy">
+                                Chính sách
+                            </a>
+                        </li>
+                    </ul>
+
+                    <partial name="_LoginPartial" />
+
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <div class="container">
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer>
+        <div class="container">
+            &copy; @DateTime.Now.Year – 31241023813 – Nguyễn Phúc Như
+            | Nhu Movie Store
+            | <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

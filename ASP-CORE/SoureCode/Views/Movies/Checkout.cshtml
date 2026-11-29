@@ -1,0 +1,122 @@
+
+@model _31241023813_NguyenPhucNhu.Models.ShippingDetail
+
+@{
+    ViewBag.Title = "Thanh toán";
+}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-7 col-md-9">
+
+            <div class="card border-0 shadow-sm rounded-4">
+                <div class="card-body p-4 p-md-5">
+
+                    <div class="text-center mb-4">
+                        <div class="mb-3">
+                            <i class="bi bi-truck fs-1 text-primary"></i>
+                        </div>
+                        <h2 class="fw-bold text-dark">Thông tin giao hàng</h2>
+                        <p class="text-muted">
+                            Vui lòng điền thông tin để chúng tôi giao hàng đến bạn.
+                        </p>
+                    </div>
+
+                    <div asp-validation-summary="All"
+                         class="alert alert-danger"
+                         role="alert">
+                    </div>
+
+                    <form asp-action="Checkout" method="post">
+
+                        <div class="mb-3">
+                            <label asp-for="Name" class="form-label fw-semibold">
+                                Họ và tên
+                            </label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light">
+                                    <i class="bi bi-person"></i>
+                                </span>
+                                <input asp-for="Name"
+                                       class="form-control"
+                                       placeholder="Nhập họ và tên của bạn" />
+                            </div>
+                            <span asp-validation-for="Name"
+                                  class="text-danger small"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Email" class="form-label fw-semibold">
+                                Email
+                            </label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light">
+                                    <i class="bi bi-envelope"></i>
+                                </span>
+                                <input asp-for="Email"
+                                       class="form-control"
+                                       placeholder="example@email.com" />
+                            </div>
+                            <span asp-validation-for="Email"
+                                  class="text-danger small"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Address" class="form-label fw-semibold">
+                                Địa chỉ giao hàng
+                            </label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light">
+                                    <i class="bi bi-geo-alt"></i>
+                                </span>
+                                <input asp-for="Address"
+                                       class="form-control"
+                                       placeholder="Số nhà, đường, phường/xã, tỉnh/thành phố" />
+                            </div>
+                            <span asp-validation-for="Address"
+                                  class="text-danger small"></span>
+                        </div>
+
+                        <div class="mb-4">
+                            <label asp-for="Mobile" class="form-label fw-semibold">
+                                Số điện thoại
+                            </label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light">
+                                    <i class="bi bi-telephone"></i>
+                                </span>
+                                <input asp-for="Mobile"
+                                       class="form-control"
+                                       placeholder="Nhập số điện thoại" />
+                            </div>
+                            <span asp-validation-for="Mobile"
+                                  class="text-danger small"></span>
+                        </div>
+
+                        <button type="submit"
+                                class="btn btn-primary btn-lg w-100 rounded-3 fw-semibold">
+                            <i class="bi bi-check-circle me-2"></i>
+                            Hoàn tất đặt hàng
+                        </button>
+
+                    </form>
+
+                    <div class="text-center mt-4">
+                        <small class="text-muted">
+                            <i class="bi bi-shield-check me-1"></i>
+                            Thông tin của bạn được sử dụng để xử lý đơn hàng.
+                        </small>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

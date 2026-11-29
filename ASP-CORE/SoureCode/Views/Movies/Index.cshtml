@@ -1,0 +1,79 @@
+
+@model IEnumerable<_31241023813_NguyenPhucNhu.Models.Movie>
+
+@{
+    ViewData["Title"] = "Danh sách phim";
+}
+
+<div class="movie-catalog">
+
+    <div class="catalog-header">
+        <div>
+            <span class="section-label">MOVIE COLLECTION</span>
+            <h2>Khám phá phim</h2>
+            <p>Lựa chọn những bộ phim yêu thích dành cho bạn.</p>
+        </div>
+
+        <div class="catalog-count">
+            <strong>@Model.Count()</strong>
+            <span>phim hiện có</span>
+        </div>
+    </div>
+
+    <div class="movie-grid">
+        @foreach (var item in Model)
+        {
+            <div class="movie-card">
+
+                <div class="movie-image">
+                    <img src="@item.PicturePath"
+                         alt="@item.Title"
+                         onerror="this.onerror=null;this.src='/images/no-image.png';" />
+
+                    <span class="movie-rated">@item.Rated</span>
+                </div>
+
+                <div class="movie-info">
+                    <span class="movie-genre">
+                        @(item.GenreObj?.Name ?? "Chưa phân loại")
+                    </span>
+
+                    <h3>@item.Title</h3>
+
+                    <p class="movie-summary">
+                        @(string.IsNullOrWhiteSpace(item.Summary)
+                            ? "Khám phá nội dung phim tại Movie Store."
+                            : item.Summary)
+                    </p>
+
+                    <div class="movie-date">
+                        Ngày phát hành:
+                        @item.ReleaseDate.ToString("dd/MM/yyyy")
+                    </div>
+
+                    <div class="movie-card-footer">
+                        <strong class="movie-price">
+                            @item.Price.ToString("N0") đ
+                        </strong>
+
+                        <a class="btn btn-buy"
+                           asp-action="AddToCart"
+                           asp-route-id="@item.ID">
+                            Mua ngay
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        }
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="empty-movie">
+            <h3>Chưa có phim nào</h3>
+            <p>Danh sách phim hiện đang được cập nhật.</p>
+        </div>
+    }
+
+</div>

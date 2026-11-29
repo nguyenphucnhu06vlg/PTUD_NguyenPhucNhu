@@ -1,0 +1,63 @@
+﻿
+@{
+    ViewData["Title"] = "Trang chủ";
+}
+
+<div class="home-page">
+    <section class="hero-section">
+        <div class="hero-content">
+            <span class="hero-label">WELCOME TO MOVIE STORE</span>
+            <h1>Thế giới điện ảnh<br />trong tầm tay bạn</h1>
+            <p>
+                Khám phá những bộ phim đặc sắc thuộc nhiều thể loại.
+                Chọn bộ phim yêu thích và trải nghiệm mua sắm dễ dàng
+                ngay hôm nay.
+            </p>
+            <a asp-controller="Movies" asp-action="Index"
+               class="btn btn-primary hero-button">
+                Khám phá phim ngay
+            </a>
+        </div>
+        <div class="hero-decoration">
+            <span>▶</span>
+            <p>YOUR MOVIE EXPERIENCE</p>
+        </div>
+    </section>
+
+    <section class="intro-section">
+        <div>
+            <span class="section-label">MOVIE COLLECTION</span>
+            <h2>Khám phá thế giới phim</h2>
+            <p>
+                Từ những bộ phim hành động kịch tính đến các câu chuyện
+                tình cảm sâu lắng, Movie Store mang đến nhiều lựa chọn
+                giải trí dành cho bạn.
+            </p>
+        </div>
+
+        <a asp-controller="Movies" asp-action="Index"
+           class="btn btn-outline-primary">
+            Xem tất cả phim →
+        </a>
+    </section>
+
+    <section class="benefit-section">
+        <div class="benefit-item">
+            <span>01</span>
+            <h3>Đa dạng lựa chọn</h3>
+            <p>Khám phá nhiều bộ phim với các thể loại khác nhau.</p>
+        </div>
+
+        <div class="benefit-item">
+            <span>02</span>
+            <h3>Mua sắm dễ dàng</h3>
+            <p>Lựa chọn sản phẩm và thêm vào giỏ hàng nhanh chóng.</p>
+        </div>
+
+        <div class="benefit-item">
+            <span>03</span>
+            <h3>Đặt hàng tiện lợi</h3>
+            <p>Hoàn tất đơn hàng và cung cấp thông tin giao hàng trực tuyến.</p>
+        </div>
+    </section>
+</div>
